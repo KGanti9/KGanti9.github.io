@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karthik Ganti, engineering portfolio</title>
+<meta name="claude:search" content="Personal engineering portfolio website for Karthik Ganti, with home, about, projects, experience, research, resume and contact pages. Shows an interactive character-rendered name, a scale rocket drawing, airfoil research charts and a robot, in dark and light themes with a recruiter view. An online resume.">
+<meta name="description" content="Karthik Ganti simulates rockets, builds competition robots and researches where airfoil drag predictions go wrong. Lightridge High School, Class of 2029.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080B10">
+<link rel="preload" href="%BASE_URL%fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){var d=document.documentElement,t,m;try{t=localStorage.getItem("kg-theme");m=localStorage.getItem("kg-motion")}catch(e){}
+t=t||d.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");d.dataset.theme=t;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)m=m==="on"?"on":"off";d.dataset.motion=m||"on";try{if(localStorage.getItem("kg-recruiter")==="on")d.dataset.recruiter="on"}catch(e){}})();
+</script>
+<link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
+<noscript><style>.ascii,.status,#theme-switch,.menu{display:none!important}.hero .vh{position:static;width:auto;height:auto;clip-path:none;font:400 72px/1 Georgia,serif}</style></noscript>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
