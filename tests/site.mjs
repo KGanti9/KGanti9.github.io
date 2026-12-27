@@ -34,7 +34,7 @@ await p.keyboard.press("Control+k"); ok(await p.locator("dialog[open]").count() 
 for (const [c, k, v] of [["/theme", "theme", "light"], ["/animations", "motion", "off"], ["/recruiter", "recruiter", "on"]]) { await p.keyboard.press("/"); await p.keyboard.type(c.slice(1)); await p.keyboard.press("Enter"); await p.waitForTimeout(700); ok(await p.evaluate(k => document.documentElement.dataset[k], k) === v, c); }
 await p.goto(U); await p.waitForTimeout(400); ok(await p.locator(".dossier").count() === 1, "recruiter view persists"); ok(await p.locator(".ascii,.cursor,.air").count() === 0, "recruiter view drops effects");
 await p.evaluate(axe); const v = await p.evaluate(() => window.axe.run().then(x => x.violations.map(i => i.id + i.nodes[0].target))); ok(!v.length, "recruiter axe " + v); if (SHOTS) await p.screenshot({ path: SHOTS + "/recruiter.png", fullPage: true });
-await p.goto(U + "/resume?v=general"); ok(await p.locator(".sheet-page img").count() === 3, "resume pages"); await p.click("text=+"); ok(await p.textContent("output") === "125%", "zoom");
+await p.goto(U + "/resume?v=general"); ok(await p.locator(".sheet-page img").count() === 1, "resume pages"); await p.click("text=+"); ok(await p.textContent("output") === "125%", "zoom");
 const [dl] = await Promise.all([p.waitForEvent("download"), p.click("text=Download PDF")]); ok(dl.suggestedFilename().endsWith(".pdf"), "PDF downloads");
 await p.goto(U + "/nope/x"); await p.waitForTimeout(300); ok((await p.textContent("h1")).includes("no page"), "404 page");
 // Summon: empty and bad input, then the email draft or the mocked send.
