@@ -21,9 +21,10 @@ export function Cursor() {
       if (m !== pull) release();
       if (m) { pull = m; const b = m.getBoundingClientRect(); m.style.translate = `${(tx - b.left - b.width / 2) * .06}px ${(ty - b.top - b.height / 2) * .12}px`; }
     };
+    const press = () => el.classList.remove("named", "hot");
     const out = () => { el.classList.remove("on"); release(); };
-    addEventListener("pointermove", move, { passive: true }); document.documentElement.addEventListener("pointerleave", out);
-    return () => { cancelAnimationFrame(raf); release(); removeEventListener("pointermove", move); document.documentElement.removeEventListener("pointerleave", out); };
+    addEventListener("pointermove", move, { passive: true }); addEventListener("click", press); document.documentElement.addEventListener("pointerleave", out);
+    return () => { cancelAnimationFrame(raf); release(); removeEventListener("pointermove", move); removeEventListener("click", press); document.documentElement.removeEventListener("pointerleave", out); };
   }, []);
   return <div ref={ref} className="cursor" aria-hidden="true"><span /></div>;
 }

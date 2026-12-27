@@ -10,7 +10,7 @@ const files = [...c.resumes.map(r => r.file), ...c.projects.flatMap(p => p.secti
 for (const f of files) await access("dist/" + f).catch(() => bad.push("missing file " + f));
 if (bad.length) { console.error("Content is incomplete:\n- " + bad.join("\n- ")); process.exit(1); }
 if (!process.env.VITE_WEB3FORMS_KEY) console.warn("Note: VITE_WEB3FORMS_KEY is not set, so the contact page shows email only.");
-const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"), tpl = await readFile("dist/index.html", "utf8");
+const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"), tpl = (await readFile("dist/index.html", "utf8")).replace(/<meta name="claude:search"[^>]*>\n?/, "");
 const page = (path, body) => {
   const m = metaFor(path), url = SITE + path;
   const head = `<link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(m.title)}"><meta property="og:description" content="${esc(m.desc)}"><meta property="og:image" content="${SITE}/og/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`

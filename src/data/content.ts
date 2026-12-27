@@ -73,6 +73,7 @@ export const pages = [
   { path: "/experience", label: "Experience", title: "Engineering experience of Karthik Ganti", desc: "Competition team roles, independent research and robotics mentoring, with dates and contributions." },
   { path: "/research", label: "Research", title: "AeroCorrect research by Karthik Ganti", desc: "An unreviewed manuscript on when documented transition and flow-state corrections improve airfoil drag prediction." },
   { path: "/resume", label: "Resume", title: "Resume of Karthik Ganti", desc: "Read, zoom or download the resume of Karthik Ganti." },
+  { path: "/summon", label: "Summon", title: "Summon Karthik Ganti", desc: "Answer four short questions and send Karthik Ganti a message about a project, research or an internship." },
   { path: "/contact", label: "Contact", title: "Contact Karthik Ganti", desc: "Email or message Karthik Ganti about engineering projects, research and internships." },
 ];
 
@@ -196,3 +197,16 @@ export const closure = [["XFOIL", 9.479, null], ["NeuralFoil", 9.585, 42], ["Pub
 
 /** Add a PDF to public/resumes and list it here. Previews are generated at build time. */
 export const resumes = [{ id: "general", label: "General", file: "resumes/karthik-ganti-resume.pdf" }];
+
+/** The Summon page asks these one at a time. `key` becomes the field name in the email. */
+export type Question = { key: string; ask: string; hint?: string; kind: "text" | "email" | "choice" | "long"; auto?: string; options?: string[]; error: string };
+export const summon = {
+  title: "Got a hard problem? Summon me.",
+  intro: "Four short questions. Your answers go to my inbox.",
+  questions: [
+    { key: "name", ask: "Who's calling?", hint: "Your name, and your school or company if you have one.", kind: "text", auto: "name", error: "Enter your name so I know who to reply to." },
+    { key: "topic", ask: "What do you need me for?", kind: "choice", options: ["An internship", "Research", "A team or competition", "A project or build", "Something else"], error: "Pick the closest one." },
+    { key: "message", ask: "What's the mission?", hint: "A few sentences is plenty.", kind: "long", error: "Write at least 10 characters about what you have in mind." },
+    { key: "email", ask: "Where should I reply?", hint: "I'll only use it to answer you.", kind: "email", auto: "email", error: "Enter an email address like name@example.com." },
+  ] as Question[],
+};
