@@ -34,7 +34,7 @@ export function Home() {
         <AsciiName lines={LINES} theme={theme} motion={motion} />
         <div className="hero-text">
           <p className="statement">{person.statement}</p>
-          <div className="cta"><Smart className="btn main" to="/projects" label="Explore">Explore projects</Smart><ResumeButton /></div>
+          <div className="cta"><Smart className="btn main" to="/projects" label="Explore">Explore projects</Smart><ResumeButton /><Smart className="btn" to="/summon" label="Summon">Summon me</Smart></div>
         </div>
         <dl className="facts">{person.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>

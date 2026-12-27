@@ -37,17 +37,21 @@ await p.evaluate(axe); const v = await p.evaluate(() => window.axe.run().then(x 
 await p.goto(U + "/resume?v=general"); ok(await p.locator(".sheet-page img").count() === 3, "resume pages"); await p.click("text=+"); ok(await p.textContent("output") === "125%", "zoom");
 const [dl] = await Promise.all([p.waitForEvent("download"), p.click("text=Download PDF")]); ok(dl.suggestedFilename().endsWith(".pdf"), "PDF downloads");
 await p.goto(U + "/nope/x"); await p.waitForTimeout(300); ok((await p.textContent("h1")).includes("no page"), "404 page");
-// Summon: keyboard only, then the email draft or the mocked send.
+// Summon: empty and bad input, then the email draft or the mocked send.
 {
-  const s = await b.newPage({ viewport: { width: 1280, height: 800 } }); let posted = null, fail = true;
+  const s = await b.newPage({ viewport: { width: 1280, height: 900 } }); let posted = null, fail = true;
   await s.route("https://api.web3forms.com/**", r => { posted = r.request().postData(); const f = fail; fail = false; return r.fulfill({ status: f ? 500 : 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ success: !f }) }); });
-  await s.goto(U + "/summon"); await s.click("text=Start"); await s.keyboard.press("Enter"); ok((await s.textContent("#err")).length > 5, "summon blocks an empty name");
-  await s.keyboard.type("Ada Test"); await s.keyboard.press("Enter"); await s.waitForSelector(".opts"); await s.keyboard.press("b"); await s.waitForSelector("textarea"); await s.keyboard.type("Hello / there & thanks"); await s.keyboard.press("Control+Enter");
-  await s.waitForSelector("#answer[type=email]"); await s.keyboard.type("nope"); await s.keyboard.press("Enter"); ok((await s.textContent("#err")).includes("example.com"), "summon checks email"); await s.fill("#answer", "ada@example.com"); await s.keyboard.press("Enter");
-  await s.waitForSelector(".review"); ok((await s.textContent(".review")).includes("Research"), "summon keeps the choice"); await s.waitForTimeout(500); await s.evaluate(axe); const v = await s.evaluate(() => window.axe.run().then(x => x.violations.map(i => i.id + i.nodes[0].target))); ok(!v.length, "summon axe " + v);
-  if (await s.locator("text=Send it").count()) { await s.click("text=Send it"); await s.waitForSelector("text=didn't send"); await s.click("text=Send it"); await s.waitForSelector("text=Summons received"); ok(posted.includes("ada@example.com") && posted.includes("Hello / there & thanks"), "summon posts answers"); console.log("summon: send path"); }
-  else { const h = decodeURIComponent(await s.getAttribute(".cta a", "href")); ok(h.startsWith("mailto:kganti.007@gmail.com") && h.includes("Hello / there & thanks") && h.includes("ada@example.com"), "summon draft"); console.log("summon: email draft path"); }
+  await s.goto(U + "/summon"); const press = () => s.click("form button[type=submit]");
+  await press(); ok(await s.locator(".err").count() === 3, "summon flags empty fields"); ok(await s.evaluate(() => document.activeElement.id) === "c-name", "summon focuses the first error");
+  await s.keyboard.type("Ada Test"); await s.keyboard.press("Tab"); await s.keyboard.type("nope"); await press(); ok((await s.textContent("#e-email")).includes("example.com"), "summon checks email"); await s.fill("#c-email", "ada@example.com");
+  await s.keyboard.press("Tab"); await s.keyboard.press("ArrowRight"); await s.keyboard.press("ArrowRight"); ok(await s.isChecked("input[value=Research]"), "topics work with arrow keys"); await s.keyboard.press("Tab"); await s.keyboard.type("Hello / there & thanks");
+  await s.waitForTimeout(400); await s.evaluate(axe); const v = await s.evaluate(() => window.axe.run().then(x => x.violations.map(i => i.id + i.nodes[0].target))); ok(!v.length, "summon axe " + v);
+  const draft = async sel => decodeURIComponent(await s.getAttribute(sel, "href")), good = h => h.startsWith("mailto:kganti.007@gmail.com") && h.includes("Research") && h.includes("Hello / there & thanks") && h.includes("ada@example.com");
+  await press();
+  if (await s.locator("[data-mode=send]").count()) { await s.waitForSelector("text=didn't send"); ok(good(await draft(".sent-note a")), "failed send offers a draft"); await press(); await s.waitForSelector("text=Summons received"); ok(posted.includes("ada@example.com") && posted.includes("Research") && posted.includes("Hello / there & thanks"), "summon posts answers"); console.log("summon: send path"); }
+  else { await s.waitForSelector(".sent-note a"); ok(good(await draft(".sent-note a")), "summon draft"); console.log("summon: email draft path"); }
+  await s.goto(U + "/contact"); await s.waitForURL(U + "/summon");
 }
-const m = await b.newPage({ viewport: { width: 390, height: 844 } }); await m.goto(U); await m.click(".menu"); await m.click("nav >> text=Contact"); await m.waitForURL(U + "/contact"); await m.waitForTimeout(200); ok(!(await m.locator("nav.open").count()), "menu closes");
+const m = await b.newPage({ viewport: { width: 390, height: 844 } }); await m.goto(U); await m.click(".menu"); await m.click("nav >> text=Summon"); await m.waitForURL(U + "/summon"); await m.waitForTimeout(200); ok(!(await m.locator("nav.open").count()), "menu closes");
 const n = await (await b.newContext({ javaScriptEnabled: false })).newPage(); await n.goto(U); ok(await n.locator("h1").isVisible(), "name without JavaScript");
 await b.close(); srv.close(); console.log(bad ? `${bad} failed` : `All checks passed: ${routes.length} routes, ${views.length} views, ${seen.size} links`); process.exit(bad ? 1 : 0);
