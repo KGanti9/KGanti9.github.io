@@ -35,7 +35,7 @@ export const ticker: { text: string; hi?: boolean }[] = [
   { text: "Project Corona: 3,845 ft simulated apogee" },
   { text: "AeroCorrect: 20.3% lower NeuralFoil drag error", hi: true },
   { text: "Uncertainty intervals 20.6% narrower" },
-  { text: "Presented to NASA engineers" },
+  { text: "NASA Student Launch: rocket aerodynamics presented to NASA engineers" },
   { text: "TSA state qualifier, Drone UAV and Robotics", hi: true },
   { text: "FTC 23326: intake capped at 4 balls, down from 6" },
   { text: "Coached a FIRST LEGO League team to State" },
@@ -48,8 +48,8 @@ export const milestones = [
   { when: "2025–26 season", year: "2025–26", what: "Coached a FIRST LEGO League team that qualified for State" },
   { when: "Aug 2026", year: "2026", what: "Took on aerodynamics and simulation for a NASA Student Launch rocket" },
   { when: "Aug 2026", year: "2026", what: "Joined FIRST Tech Challenge Team NOVA Knights as CAD designer" },
-  { when: "Fall 2026", year: "2026", what: "Redesigned the robot intake to hold four balls, not six" },
-  { when: "Fall 2026", year: "2026", what: "Presented our rocket's aerodynamics to NASA engineers" },
+  { when: "Fall 2026", year: "2026", what: "Redesigned our FIRST Tech Challenge robot's intake to hold four balls, not six" },
+  { when: "Fall 2026", year: "2026", what: "Presented our NASA Student Launch rocket's aerodynamics to NASA engineers" },
   { when: "Dec 2026", year: "2026", what: "Released AeroCorrect, my airfoil drag paper, with its code" },
 ];
 
