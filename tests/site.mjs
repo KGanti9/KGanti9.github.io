@@ -37,6 +37,16 @@ await p.evaluate(axe); const v = await p.evaluate(() => window.axe.run().then(x 
 await p.goto(U + "/resume?v=general"); ok(await p.locator(".sheet-page img").count() === 1, "resume pages"); await p.click("text=+"); ok(await p.textContent("output") === "125%", "zoom");
 const [dl] = await Promise.all([p.waitForEvent("download"), p.click("text=Download PDF")]); ok(dl.suggestedFilename().endsWith(".pdf"), "PDF downloads");
 await p.goto(U + "/nope/x"); await p.waitForTimeout(300); ok((await p.textContent("h1")).includes("no page"), "404 page");
+// Home: track record, ticker, bars and sparkle, with motion on and off.
+{
+  const h = await b.newPage({ viewport: { width: 1280, height: 900 } }); await h.goto(U + "/"); await h.waitForTimeout(2200);
+  const shot = () => h.evaluate(() => document.querySelector(".ascii").toDataURL()), tick = () => h.evaluate(() => getComputedStyle(document.querySelector(".ticker>div")).transform);
+  const [s1, t1] = [await shot(), await tick()]; await h.waitForTimeout(400); ok(s1 !== await shot(), "name sparkles"); ok(t1 !== await tick(), "ticker scrolls");
+  const steps = h.locator(".stairs button"); await steps.last().scrollIntoViewIfNeeded(); ok((await h.textContent(".record-what")).includes("AeroCorrect"), "record starts at the latest"); await steps.first().hover(); ok((await h.textContent(".record-what")).includes("TSA"), "record hover"); await steps.nth(3).focus(); ok((await h.textContent(".record-what")).includes("NASA"), "record focus");
+  ok(await h.locator(".field .trip.wait").count() === 1, "bars wait off screen"); await h.locator(".field .trip").scrollIntoViewIfNeeded(); await h.waitForSelector(".field .trip.go");
+  const cut = () => h.evaluate(() => getComputedStyle(document.querySelector(".field .after")).clipPath); await h.waitForTimeout(1000); ok(!/^inset\((0(px|%)? ?)+\)$/.test(await cut()), "bars still growing after 1 s"); await h.waitForTimeout(2300); ok(/^inset\((0(px|%)? ?)+\)$/.test(await cut()), "bars finish " + await cut());
+  await h.click(".mo"); await h.evaluate(() => scrollTo(0, 0)); await h.waitForTimeout(300); const [s2, t2] = [await shot(), await tick()]; await h.waitForTimeout(400); ok(s2 === await shot() && t2 === await tick(), "motion off stops sparkle and ticker"); ok(await cut() === "none", "motion off shows bars");
+}
 // Summon: empty and bad input, then the email draft or the mocked send.
 {
   const s = await b.newPage({ viewport: { width: 1280, height: 900 } }); let posted = null, fail = true;

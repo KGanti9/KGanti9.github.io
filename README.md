@@ -5,6 +5,8 @@ Karthik Ganti's engineering portfolio: React, Vite and TypeScript, prerendered t
 ## Edit content
 All copy and figures are in `src/data/content.ts`. To add a project, copy an entry in `projects`; its page, archive row and sitemap entry follow. `featured` picks the two on the homepage.
 
+**Bottom bar and track record:** edit `ticker` and `milestones` in `src/data/content.ts`.
+
 **Replace the resume:** overwrite `public/resumes/karthik-ganti-resume.pdf` and push. Page previews are regenerated on every build. To add a version, put the PDF beside it and add a line to `resumes`; it opens at `/resume?v=<id>`.
 
 ## Commands

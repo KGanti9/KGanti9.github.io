@@ -1,9 +1,10 @@
 import { trips } from "../data/content";
+import { useSeen } from "../hooks/seen";
 /** Drag error before and after giving each solver the documented trip location. Axis starts at zero. */
 export function TripChart() {
-  const max = 0.009, p = (v: number) => (v / max) * 100;
+  const max = 0.009, p = (v: number) => (v / max) * 100, [ref, seen] = useSeen<HTMLElement>();
   return (
-    <figure className="trip">
+    <figure className={"trip " + seen} ref={ref}>
       {trips.rows.map(r => (
         <div className="trip-row" key={r.name}>
           <div className="trip-head"><strong>{r.name}</strong><span>{r.change}</span></div>

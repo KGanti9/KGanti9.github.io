@@ -69,13 +69,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .end{border-top:1px solid var(--line);padding-block:34px 44px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}.end p{margin-right:auto;font:400 26px var(--serif)}
 .status{position:fixed;inset:auto 0 0;z-index:9;height:var(--bar);display:flex;align-items:center;gap:28px;background:var(--field);border-top:1px solid var(--line);font:400 13px var(--mono);color:var(--soft);white-space:nowrap}
-.now{margin-right:auto;overflow:hidden;text-overflow:ellipsis}.status button{height:100%;padding:0 8px;margin-right:-8px}.status button:hover{color:var(--accent)}
+.status button{height:100%;padding:0 8px;margin-right:-8px}.status button:hover{color:var(--accent)}
 
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.facts{grid-column:1;grid-row:auto;display:grid;grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
  .strip dl{grid-template-columns:1fr 1fr}.strip dl>div:nth-child(odd){border-left:0;padding-left:0}.strip dl>div:nth-child(n+3){border-top:1px solid var(--line)}
  .sheet-head,.field>.wrap,.robot{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) 170px}.cols>div:last-child{grid-column:1/-1}.robot figure img{height:auto}}
 @media(max-width:640px){body{font-size:16px}.top{gap:14px}.id span{display:none}.top nav{gap:16px;margin-inline:auto 0}.tools a{display:none}.ascii{aspect-ratio:2.2}
- .cols{grid-template-columns:minmax(0,1fr)}.cad{display:flex;align-items:flex-end;gap:16px}.cad img{width:170px;height:270px}.rocket{width:100%}.rocket text{font-size:29px}.status{gap:14px}.now{flex:1}.status button{flex:none;margin-right:-4px}.links{flex-wrap:wrap;gap:12px 26px}
+ .cols{grid-template-columns:minmax(0,1fr)}.cad{display:flex;align-items:flex-end;gap:16px}.cad img{width:170px;height:270px}.rocket{width:100%}.rocket text{font-size:29px}.status{gap:14px}.status button{flex:none;margin-right:-4px}.links{flex-wrap:wrap;gap:12px 26px}
  .tl-axis{margin-left:0}.tl li{grid-template-columns:minmax(0,1fr);gap:10px}.mode{display:none}.strip dl>div{padding:18px 10px 20px 16px}}
 :root[data-motion=off],:root[data-motion=off] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}

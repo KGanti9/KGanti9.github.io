@@ -10,7 +10,6 @@ export const person = {
   github: "https://github.com/KGanti9",
   resume: "resumes/karthik-ganti-resume.pdf",
   email: "kganti.007@gmail.com",
-  focus: "Current focus: Critical Design Review, NASA Student Launch",
   statement: "I simulate rockets, build competition robots, and study where airfoil drag predictions go wrong.",
   facts: [
     ["School", "Lightridge High School, Class of 2029"],
@@ -27,6 +26,31 @@ export const readouts = [
   { value: "6.74", unit: "cal", label: "Stability margin", note: "Proposed V5 design, at Mach 0.30", source: "OpenRocket V5 screenshot, 2026-12-26" },
   { value: "20.3", unit: "%", label: "Lower airfoil drag error", note: "NeuralFoil, once told where the flow trips", source: "Paper §4.1" },
   { value: "6 → 4", unit: "balls", label: "Most the robot can take in", note: "After the intake redesign", source: "Portfolio p.3" },
+];
+
+/** The bar that scrolls along the bottom of every page. Items marked `hi` are highlighted. Visitors with motion off see only the first few. */
+export const ticker: { text: string; hi?: boolean }[] = [
+  { text: "Open to internships and research projects", hi: true },
+  { text: "Now: NASA Critical Design Review" },
+  { text: "Project Corona: 3,845 ft simulated apogee" },
+  { text: "AeroCorrect: 20.3% lower NeuralFoil drag error", hi: true },
+  { text: "Uncertainty intervals 20.6% narrower" },
+  { text: "Presented to NASA engineers" },
+  { text: "TSA state qualifier, Drone UAV and Robotics", hi: true },
+  { text: "FTC 23326: intake capped at 4 balls, down from 6" },
+  { text: "Coached a FIRST LEGO League team to State" },
+];
+
+/** Track record steps on the home page, oldest first. `year` labels the axis where it changes. */
+export const milestones = [
+  { when: "2025", year: "2025", what: "Joined the TSA Drone UAV and Robotics teams" },
+  { when: "2025–26 season", year: "2025–26", what: "Qualified for TSA State in both Drone UAV and Robotics" },
+  { when: "2025–26 season", year: "2025–26", what: "Coached a FIRST LEGO League team that qualified for State" },
+  { when: "Aug 2026", year: "2026", what: "Took on aerodynamics and simulation for a NASA Student Launch rocket" },
+  { when: "Aug 2026", year: "2026", what: "Joined FIRST Tech Challenge Team NOVA Knights as CAD designer" },
+  { when: "Fall 2026", year: "2026", what: "Redesigned the robot intake to hold four balls, not six" },
+  { when: "Fall 2026", year: "2026", what: "Presented our rocket's aerodynamics to NASA engineers" },
+  { when: "Dec 2026", year: "2026", what: "Released AeroCorrect, my airfoil drag paper, with its code" },
 ];
 
 /** Geometry in inches from the nose tip. Outline traced from the OpenRocket V5 (proposed) side view, 2026-12-26. */

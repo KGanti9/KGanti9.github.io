@@ -2,6 +2,7 @@ import { AsciiName } from "../components/AsciiName";
 import { RocketDrawing } from "../components/RocketDrawing";
 import { ResumeButton, Smart } from "../components/Smart";
 import { Timeline } from "../components/Timeline";
+import { TrackRecord } from "../components/TrackRecord";
 import { TripChart } from "../components/TripChart";
 import { about, experience, featured, person, projects, readouts, rocket } from "../data/content";
 import { usePrefs } from "../hooks/prefs";
@@ -42,6 +43,8 @@ export function Home() {
       <div className="strip"><dl className="wrap">
         {readouts.map(r => <div key={r.label}><dt>{r.label}<span>{r.note}</span></dt><dd>{r.value}<small>{r.unit}</small></dd></div>)}
       </dl></div>
+
+      <TrackRecord />
 
       <section className="wrap sheet">
         <div className="sheet-head"><h2>{a.title}</h2><p className="meta">NASA Student Launch, Project Corona. {a.role}. {a.when}.</p></div>

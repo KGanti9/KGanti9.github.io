@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
-import { pages, person, projects } from "../data/content";
+import { pages, person, projects, ticker } from "../data/content";
 import { usePrefs } from "../hooks/prefs";
 import { Cursor } from "./Cursor";
 import { Palette } from "./Palette";
@@ -50,7 +50,8 @@ export function Layout() {
       <main id="main" tabIndex={-1} key={pathname}><Outlet /></main>
       <footer className="wrap end"><p>{person.name}</p><a href={"mailto:" + person.email} data-cursor="Email">{person.email}</a><a href={person.github} data-cursor="Open">GitHub</a><ResumeButton className="plain">Resume</ResumeButton></footer>
       <aside className="status" aria-label="Display settings">
-        <span className="now">{person.focus}</span>
+        <p className="vh">{ticker.map(t => t.text).join(". ")}.</p>
+        <div className="ticker" aria-hidden="true"><div>{[0, 1].map(n => <ul key={n}>{ticker.map(t => <li key={t.text} className={t.hi ? "hi" : ""}>{t.text}</li>)}</ul>)}</div></div>
         <button onClick={toggleRecruiter} aria-pressed={recruiter}>Recruiter view: {recruiter ? "on" : "off"}</button>
         {!recruiter && <button className="mo" onClick={toggleMotion} aria-pressed={motion}>Motion: {motion ? "on" : "off"}</button>}
         <button className="cm" onClick={() => setCmd(true)}>Commands <kbd>/</kbd></button>

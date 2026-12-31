@@ -1,4 +1,5 @@
 import { closure, intervals } from "../data/content";
+import { useSeen } from "../hooks/seen";
 import { RocketDrawing } from "./RocketDrawing";
 import { TripChart } from "./TripChart";
 
@@ -6,7 +7,8 @@ const Bar = ({ label, v, max, on }: { label: string; v: number; max: number; on?
   <div className={"bar " + (on ? "after" : "before")} style={{ width: (v / max) * 100 + "%" }}><i>{label}</i><b>{v.toFixed(2)}</b></div>;
 
 function Intervals() {
-  return <figure className="trip">{intervals.map(([n, a, b, c]) => <div className="trip-row" key={n}><div className="trip-head"><strong>{n}</strong><span>{c}</span></div><Bar label="Scaled by drag" v={a} max={36} /><Bar label="Scaled by transition" v={b} max={36} on /></div>)}
+  const [ref, seen] = useSeen<HTMLElement>();
+  return <figure className={"trip " + seen} ref={ref}>{intervals.map(([n, a, b, c]) => <div className="trip-row" key={n}><div className="trip-head"><strong>{n}</strong><span>{c}</span></div><Bar label="Scaled by drag" v={a} max={36} /><Bar label="Scaled by transition" v={b} max={36} on /></div>)}
     <figcaption>Mean width of 90% prediction intervals, in 10⁻³ C<sub>D</sub>. Narrower is better.</figcaption></figure>;
 }
 function Closure() {
