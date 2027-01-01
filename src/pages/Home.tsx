@@ -15,7 +15,7 @@ const by = (s: string) => projects.find(p => p.slug === s)!;
 function Dossier() {
   return (
     <div className="wrap dossier">
-      <header><h1>{person.name}</h1><p className="statement">{person.statement}</p>
+      <header><h1>{person.name}</h1><p className="statement">{person.statement}</p><p>Open to internship and research opportunities for 2027.</p>
         <div className="cta"><ResumeButton className="btn main" /><a className="btn" href={"mailto:" + person.email}>{person.email}</a><a className="btn" href={person.github}>GitHub</a></div></header>
       <section><h2>Projects</h2><div>{projects.map(p => <article key={p.slug}><h3><Smart to={"/projects/" + p.slug}>{p.name}</Smart></h3><p className="meta">{p.role}. {p.when}.</p><p>{p.summary}</p><p className="res"><b>{p.result[0]}</b> {p.result[1]}</p><p className="fine">{p.stack.join(", ")}</p></article>)}</div></section>
       <section><h2>Experience</h2><div>{experience.map(e => <article key={e.org}><h3>{e.role}</h3><p className="meta">{e.org}. {e.when}. {e.kind}.</p><ul>{e.points.map(x => <li key={x}>{x}</li>)}</ul></article>)}</div></section>

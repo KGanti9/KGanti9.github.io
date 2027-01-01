@@ -16,6 +16,7 @@ export const person = {
     ["Based in", "Aldie, Virginia"],
     ["Direction", "Mechanical and aerospace engineering"],
     ["Now", "Preparing a NASA Critical Design Review"],
+    ["Open to", "Internship and research opportunities for 2027"],
   ] as [string, string][],
 };
 
@@ -30,7 +31,7 @@ export const readouts = [
 
 /** The bar that scrolls along the bottom of every page. Items marked `hi` are highlighted. Visitors with motion off see only the first few. */
 export const ticker: { text: string; hi?: boolean }[] = [
-  { text: "Open to internships and research projects", hi: true },
+  { text: "Open to internship and research opportunities for 2027", hi: true },
   { text: "Now: NASA Critical Design Review" },
   { text: "Project Corona: 3,845 ft simulated apogee" },
   { text: "AeroCorrect: 20.3% lower NeuralFoil drag error", hi: true },
@@ -224,6 +225,6 @@ export const resumes = [{ id: "general", label: "General", file: "resumes/karthi
 /** The Summon page. `topics` are the choices; the first is selected at the start. */
 export const summon = {
   title: "Summon me",
-  intro: "Got a rocket, a robot, a research question or an internship? Tell me about it. Your message comes to my inbox and I'll reply by email.",
+  intro: "I'm interested in internship and research opportunities for 2027. Got one, or a rocket, a robot or a research question? Tell me about it. Your message comes to my inbox and I'll reply by email.",
   topics: ["Project", "Internship", "Research", "Team", "Other"],
 };

@@ -56,7 +56,7 @@ export function AsciiName({ lines, theme, motion }: { lines: string[]; theme: st
     }
 
     function paintAtlas() {
-      const css = getComputedStyle(cv), accent = css.getPropertyValue("--accent").trim(), ink = css.getPropertyValue("--ink").trim(), dark = theme === "dark", inks = [ink, accent, accent, dark ? "#fff" : ink], blur = [dark ? 2.5 : 0, 1, 4, 4];
+      const css = getComputedStyle(cv), accent = css.getPropertyValue("--accent").trim(), ink = css.getPropertyValue("--ink").trim(), dark = theme === "dark", inks = [ink, accent, accent, dark ? "#fff" : ink], blur = [dark ? 2.5 : 0, 1, 3, 3];
       atlas = document.createElement("canvas"); const gw = Math.ceil((cw + PAD * 2) * dpr), gh = Math.ceil((ch + PAD * 2) * dpr);
       atlas.width = gw * set.length; atlas.height = gh * inks.length;
       const a = atlas.getContext("2d")!; a.textAlign = "center"; a.textBaseline = "middle"; a.font = `500 ${ch * .98 * dpr}px ${FACE}`;
@@ -92,8 +92,8 @@ export function AsciiName({ lines, theme, motion }: { lines: string[]; theme: st
     function idle(now: number) {
       if (!decoded.current || now - lastIdle < 85 || !cells.length) return; lastIdle = now;
       const pick = () => cells[(Math.random() * cells.length) | 0];
-      for (let n = Math.max(2, Math.round(cells.length / 260)); n--;) flip(pick(), now, 300, Math.random() < .5 ? GLOW : HOT);
-      for (let n = 2; n--;) { const c = pick(); if (!c.dust && Math.random() < .75) { flip(c, now, 260); emit(c.x, c.y, now, 1.6); } }
+      for (let n = Math.max(2, Math.round(cells.length / 340)); n--;) flip(pick(), now, 300, Math.random() < .5 ? GLOW : HOT);
+      for (let n = 2; n--;) { const c = pick(); if (!c.dust && Math.random() < .5) { flip(c, now, 260); emit(c.x, c.y, now, 1.6); } }
     }
 
     function step(now: number) {
@@ -111,13 +111,13 @@ export function AsciiName({ lines, theme, motion }: { lines: string[]; theme: st
         if (q < S * S) {
           const l = Math.sqrt(q) || 1;
           if (l < R) { const f = (1 - l / R) ** 2 * 4.2; fx += dx / l * f; fy += dy / l * f; }
-          if (Math.random() < (1 - l / S) * .2 * dt) flip(c, now, 190);
+          if (Math.random() < (1 - l / S) * .15 * dt) flip(c, now, 190);
         }
         for (const w of waves) {
           const wx = c.hx - w.x, wy = c.hy - w.y, l = Math.hypot(wx, wy) || 1, r = (now - w.t) * .85, off = Math.abs(l - r), k = 1 - (now - w.t) / 1100;
           if (off < 34) { const f = (1 - off / 34) * 2.6 * k; fx += wx / l * f; fy += wy / l * f; if (Math.random() < .35 * k * dt) { flip(c, now, 200); if (Math.random() < .05) emit(c.x, c.y, now, 2.4, Math.atan2(wy, wx)); } }
         }
-        if (!decoded.current && t > c.at - 260 && t < c.at && Math.random() < .012 * dt) emit(c.x, c.y, now, 2.2);
+        if (!decoded.current && t > c.at - 260 && t < c.at && Math.random() < .008 * dt) emit(c.x, c.y, now, 2.2);
         c.vx = (c.vx + fx * dt) * .8; c.vy = (c.vy + fy * dt) * .8; c.x += c.vx * dt; c.y += c.vy * dt;
       }
       sparks = sparks.filter(s => now - s.t < s.life);
@@ -129,7 +129,7 @@ export function AsciiName({ lines, theme, motion }: { lines: string[]; theme: st
     const at = (e: PointerEvent) => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
     const move = (e: PointerEvent) => { ptr = at(e); moved = performance.now(); if (Math.random() < .5) emit(ptr.x, ptr.y, moved, 2, Math.random() * 6.28); if (e.pointerType !== "mouse") touchUntil = performance.now() + 500; wake(); };
     const leave = () => { ptr = { x: -1e4, y: -1e4 }; wake(); };
-    const down = (e: PointerEvent) => { const p = at(e), t = performance.now(); waves.push({ ...p, t }); for (let n = 26; n--;) emit(p.x, p.y, t, 4.5, n / 26 * 6.28); wake(); };
+    const down = (e: PointerEvent) => { const p = at(e), t = performance.now(); waves.push({ ...p, t }); for (let n = 20; n--;) emit(p.x, p.y, t, 4.5, n / 20 * 6.28); wake(); };
     if (motion) { cv.addEventListener("pointermove", move); cv.addEventListener("pointerleave", leave); cv.addEventListener("pointerdown", down); }
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }); io.observe(cv);
     const ro = new ResizeObserver(() => { if (cells.length && cv.clientWidth !== W) build(); }); ro.observe(cv);
